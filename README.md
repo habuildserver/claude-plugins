@@ -83,7 +83,7 @@ Pick `habuild-mcp` if prompted. Sign in: `/mcp` → **habuild** → Auth.
 agy plugin install https://github.com/habuildserver/claude-plugins
 ```
 
-Sign in: Antigravity opens the browser when the server first connects. Reinstall with the same command to update.
+Sign in: Antigravity opens the browser when the server first connects (in the App, use **Authenticate** on the server and paste the code if asked). Reinstall with the same command to update.
 
 ### Cursor
 
@@ -219,7 +219,7 @@ which the gateway always accepts. Hosted callbacks must be in the gateway's `OAU
 |---|---|
 | claude.ai, Claude Desktop | `https://claude.ai/api/mcp/auth_callback`, `claude://claude.ai/mcp-auth-callback/sdk` |
 | Cursor (desktop too: it registers both its callbacks at once) | `https://www.cursor.com/agents/mcp/oauth/callback` |
-| Antigravity | to confirm against dev: `https://antigravity.google/oauth-callback` or `https://antigravity.google.com/oauth/callback` |
+| Antigravity (signs in with dynamic client registration, since the gateway does not advertise client ID metadata documents) | `https://antigravity.google/oauth-callback` |
 | Devin Cloud, Factory web sessions (optional) | `https://api.devin.ai/mcp/oauth/callback`, `https://app.factory.ai/mcp/oauth/callback` |
 
 Requires the gateway with OAuth on (mcp-service PR #12) and the admin panel `/connect-claude` page
