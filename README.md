@@ -222,5 +222,5 @@ which the gateway always accepts. Hosted callbacks must be in the gateway's `OAU
 | Antigravity (signs in with dynamic client registration, since the gateway does not advertise client ID metadata documents) | `https://antigravity.google/oauth-callback` |
 | Devin Cloud, Factory web sessions (optional) | `https://api.devin.ai/mcp/oauth/callback`, `https://app.factory.ai/mcp/oauth/callback` |
 
-Requires the gateway with OAuth on (mcp-service PR #12) and the admin panel `/connect-claude` page
+Requires the gateway with OAuth on (mcp-service PR #12) and the admin panel `/connect-agent` page
 (admin-panel-fe-remix PR #1057).
