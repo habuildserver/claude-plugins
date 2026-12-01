@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "habuild-mcp",
   "displayName": "Habuild",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Habuild MCP gateway: every onboarded Habuild service's tools through one endpoint, signed in with your Habuild admin-panel login, plus skills for editing screens and managing proposals.",
   "compat": {
     "source": "native",
@@ -27,7 +27,7 @@
       {
         "id": "habuild",
         "transport": "http",
-        "url": "https://mcp-service.habuild.in/mcp/v1"
+        "url": "https://mcp-service.hb-stg.in/mcp/v1"
       }
     ]
   }
