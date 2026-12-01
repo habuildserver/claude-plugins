@@ -2,7 +2,7 @@
   "mcpServers": {
     "habuild": {
       "type": "http",
-      "url": "https://mcp-service.habuild.in/mcp/v1"
+      "url": "https://mcp-service.hb-stg.in/mcp/v1"
     }
   }
 }
