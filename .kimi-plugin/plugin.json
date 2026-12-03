@@ -1,6 +1,6 @@
 {
   "name": "habuild-mcp",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Habuild MCP gateway: every onboarded Habuild service's tools through one endpoint, signed in with your Habuild admin-panel login, plus skills for editing screens and managing proposals.",
   "author": {
     "name": "Habuild Engineering",
@@ -18,7 +18,7 @@
   "skills": "./skills/",
   "mcpServers": {
     "habuild": {
-      "url": "https://mcp-service.hb-stg.in/mcp/v1"
+      "url": "https://mcp-service.habuild.in/mcp/v1"
     }
   }
 }

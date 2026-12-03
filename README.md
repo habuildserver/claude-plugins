@@ -9,14 +9,8 @@
 | `create-a-screen` | A new screen, or a variation of one for a group of members |
 | `my-proposals` | Status, review outcome, update, roll back or withdraw your own proposals |
 
-Endpoint: `https://mcp-service.hb-stg.in/mcp/v1` (streamable HTTP, OAuth 2.1 with PKCE and dynamic client
+Endpoint: `https://mcp-service.habuild.in/mcp/v1` (streamable HTTP, OAuth 2.1 with PKCE and dynamic client
 registration).
-
-> **Testing on staging for now.** Every install below connects to the **staging** gateway (`mcp-service.hb-stg.in`)
-> and signs in on the staging admin panel (`admin-panel.hb-stg.in`). Staging is reachable only on the Habuild VPN,
-> so keep the VPN on to sign in and to use the tools. Org connectors in claude.ai and Claude Desktop connect from
-> Anthropic's servers, so they cannot reach staging; use a local agent (Claude Code, Codex, Cursor…) to test.
-> The plugin moves to production after the demo.
 
 ## How access works
 
@@ -97,7 +91,7 @@ Teams and Enterprise: Dashboard → Plugins → **Import from Repo** with this r
 to `~/.cursor/plugins/local/habuild-mcp` and reload the window, or add the server by hand in `~/.cursor/mcp.json`:
 
 ```json
-{ "mcpServers": { "habuild": { "url": "https://mcp-service.hb-stg.in/mcp/v1" } } }
+{ "mcpServers": { "habuild": { "url": "https://mcp-service.habuild.in/mcp/v1" } } }
 ```
 
 Sign in: in Cursor's MCP settings, use the sign-in button on **habuild**.
@@ -150,7 +144,7 @@ Sign in: `muse mcp login habuild`.
 Add to `opencode.json`:
 
 ```json
-{ "mcp": { "habuild": { "type": "remote", "url": "https://mcp-service.hb-stg.in/mcp/v1" } } }
+{ "mcp": { "habuild": { "type": "remote", "url": "https://mcp-service.habuild.in/mcp/v1" } } }
 ```
 
 (OpenCode V2: `{ "mcp": { "servers": { "habuild": { "type": "remote", "url": "…" } } } }`.) Sign in:
@@ -161,7 +155,7 @@ Add to `opencode.json`:
 Add to `~/.pi/agent/mcp.json`:
 
 ```json
-{ "mcpServers": { "habuild": { "url": "https://mcp-service.hb-stg.in/mcp/v1" } } }
+{ "mcpServers": { "habuild": { "url": "https://mcp-service.habuild.in/mcp/v1" } } }
 ```
 
 Sign in: `/mcp login habuild` inside a session.
@@ -173,7 +167,7 @@ Hermes plugins cannot carry an OAuth MCP server, so add it to `~/.hermes/config.
 ```yaml
 mcp_servers:
   habuild:
-    url: "https://mcp-service.hb-stg.in/mcp/v1"
+    url: "https://mcp-service.habuild.in/mcp/v1"
     auth: oauth
 ```
 
@@ -185,7 +179,7 @@ Point it at the endpoint URL as a streamable-HTTP server with OAuth. A client th
 can use the stdio bridge, which opens the same browser sign-in:
 
 ```json
-{ "mcpServers": { "habuild": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp-service.hb-stg.in/mcp/v1"] } } }
+{ "mcpServers": { "habuild": { "command": "npx", "args": ["-y", "mcp-remote", "https://mcp-service.habuild.in/mcp/v1"] } } }
 ```
 
 ## Development environment
