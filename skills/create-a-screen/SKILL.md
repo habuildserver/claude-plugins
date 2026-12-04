@@ -20,6 +20,11 @@ The tools come from the Habuild connector. Their names end in the names below; t
 (for example `mcp__habuild__ux__list_components`). Match on the ending. If a tool you need is missing, tell the user which
 one and stop: do not work around it.
 
+**Production or staging.** The same tools come from two connectors: `habuild` (production) and `habuild-staging`
+(staging). Follow the `choose-environment` skill: settle the environment before the first tool call (ask "Production
+or staging?" when both are connected and the user has not said), use only that connector's tools for the whole task,
+and name the environment in every report. Ids and proposals never carry across environments.
+
 | Tool | Used for |
 |---|---|
 | `ux__get_authoring_guide` | The rules for writing a screen. Always read first. |
@@ -51,7 +56,7 @@ one and stop: do not work around it.
 7. **Send the proposal** with `ux__propose_surface_change`: `payload` is
    `{ "surfaceId": null, "baseCommitId": null, "tree": <the new screen>, "actions": <new actions, if any> }`, plus a short
    `title` that starts with a verb and says what members see, and a `description` the reviewer can act on.
-8. **Report back:** the proposal id and its status, `pending_review`. Say it is waiting for a reviewer in the admin panel.
+8. **Report back:** the environment, the proposal id and its status, `pending_review`. Say it is waiting for a reviewer in the admin panel.
 
 ## Rules
 

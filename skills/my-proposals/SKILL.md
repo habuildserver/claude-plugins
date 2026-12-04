@@ -21,6 +21,11 @@ The tools come from the Habuild connector. Their names end in the names below; t
 (for example `mcp__habuild__ux__list_my_proposals`). Match on the ending. Each Habuild service has its own set with its
 own prefix; `ux__` is screens (UX-Service). If a tool you need is missing, tell the user which one and stop.
 
+**Production or staging.** The same tools come from two connectors: `habuild` (production) and `habuild-staging`
+(staging). Follow the `choose-environment` skill: settle the environment before the first tool call (ask "Production
+or staging?" when both are connected and the user has not said), use only that connector's tools for the whole task,
+and name the environment in every report. Ids and proposals never carry across environments.
+
 | Tool | Used for |
 |---|---|
 | `ux__list_my_proposals` | Your proposals, newest first. Filter with `status`. |
@@ -55,7 +60,7 @@ own prefix; `ux__` is screens (UX-Service). If a tool you need is missing, tell 
 4. **Roll back** (only while `pending_review`). Show the versions, confirm which one, then call `ux__revert_proposal` with
    `proposalId` and `version`.
 5. **Withdraw** (only while `pending_review`). Confirm with the user first, then call `ux__withdraw_proposal`.
-6. **Report back** the proposal id, its version and its status after any change.
+6. **Report back** the environment, the proposal id, its version and its status after any change.
 
 ## Rules
 
