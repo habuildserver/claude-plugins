@@ -1,16 +1,21 @@
 # Habuild plugin for coding agents
 
 **habuild-mcp** connects your coding agent to every onboarded Habuild service through one MCP endpoint
-(`prefix__tool`, e.g. `ux__list_surfaces`), and adds three skills:
+(`prefix__tool`, e.g. `ux__list_surfaces`), on production and on staging, and adds four skills:
 
 | Skill | Use it for |
 |---|---|
 | `edit-a-screen` | Change an existing screen: text, add or remove a card or button, reorder blocks, who sees a block |
 | `create-a-screen` | A new screen, or a variation of one for a group of members |
 | `my-proposals` | Status, review outcome, update, roll back or withdraw your own proposals |
+| `choose-environment` | Asks "Production or staging?" before the first Habuild tool call, then keeps to that environment |
 
-Endpoint: `https://mcp-service.habuild.in/mcp/v1` (streamable HTTP, OAuth 2.1 with PKCE and dynamic client
-registration).
+| Connector | Environment | Endpoint |
+|---|---|---|
+| `habuild` | Production | `https://mcp-service.habuild.in/mcp/v1` |
+| `habuild-staging` | Staging (Habuild VPN only) | `https://mcp-service.hb-stg.in/mcp/v1` |
+
+Both are streamable HTTP with OAuth 2.1 (PKCE and dynamic client registration).
 
 ## How access works
 
@@ -25,6 +30,40 @@ panel, and an approved screen change still becomes a draft published through the
 Access lasts while you keep using it: an access token for 24 hours and a refresh token for 30 days, renewed on
 each refresh. After 30 days without use, sign in again.
 
+## Production and staging
+
+The plugin ships both connectors. They are two separate environments with the same tools: each has its own sign-in
+(on that environment's admin panel Connect page), its own data, its own proposals and its own reviewers. A proposal
+raised on staging exists only on staging and is reviewed in the staging admin panel.
+
+- **Pick per conversation.** When both are connected, Claude asks "Production or staging?" before its first Habuild
+  tool call and then uses only that connector. Say the environment up front ("on staging, change the home banner…")
+  to skip the question.
+- **Sign in to the ones you use.** A connector you never sign in to exposes no tools. Claude Code: `/mcp` →
+  **habuild** or **habuild-staging** → Authenticate.
+- **Turn one off** if you never use it: Claude Code `/mcp` → select the connector → Disable. The choice is kept.
+- **Staging needs the Habuild VPN.** Off VPN, `habuild-staging` shows as failed to connect; that is expected.
+  Hosted agents (claude.ai, Claude Desktop connectors, cloud agents) cannot reach staging at all.
+
+## Updating
+
+Version 0.4.0 adds the staging connector and the `choose-environment` skill. Installed copies do not update on their
+own: Claude Code leaves auto-update off for third-party marketplaces.
+
+Claude Code:
+
+```
+claude plugin marketplace update habuild
+claude plugin update habuild-mcp@habuild
+```
+
+Then `/reload-plugins` in a running session (or start a new one). Your production sign-in is kept; sign in to
+`habuild-staging` from `/mcp` if you want it. To get future versions automatically: `/plugin` → **Marketplaces** →
+**habuild** → enable auto-update.
+
+Other agents: run the agent's own update or reinstall command from the install steps below. For a hand-added server,
+add a second entry named `habuild-staging` with the staging endpoint.
+
 ## Installation
 
 Install separately for each agent you use. After installing, sign in once (the "Sign in" line under each agent).
@@ -36,12 +75,12 @@ Install separately for each agent you use. After installing, sign in once (the "
 /plugin install habuild-mcp@habuild
 ```
 
-Sign in: `/mcp` → **habuild** → Authenticate.
+Sign in: `/mcp` → **habuild** (production) and/or **habuild-staging** (staging) → Authenticate.
 
 ### Claude Desktop and claude.ai
 
-An organization Owner adds a custom connector (Organization settings → Connectors) with the endpoint URL above.
-Each member then clicks **Connect** and signs in.
+An organization Owner adds a custom connector (Organization settings → Connectors) with the production endpoint
+above. Each member then clicks **Connect** and signs in. Staging is not available here: it is VPN-only.
 
 ### Codex (CLI and app)
 
@@ -175,7 +214,8 @@ Sign in: `hermes mcp login habuild`.
 
 ### Any other MCP client
 
-Point it at the endpoint URL as a streamable-HTTP server with OAuth. A client that cannot do remote servers or OAuth
+Point it at the production endpoint (and, on the VPN, the staging endpoint as a second server named
+`habuild-staging`) as a streamable-HTTP server with OAuth. A client that cannot do remote servers or OAuth
 can use the stdio bridge, which opens the same browser sign-in:
 
 ```json
@@ -208,7 +248,7 @@ Then sign in as above; the Connect page is on `admin-panel.hb-dev.in`.
 
 The shapes differ on purpose: `.mcp.json` needs `"type": "http"` (Claude Code reads an entry without it as stdio),
 `gemini-extension.json` needs `httpUrl` (Qwen reads a plain `url` as SSE), and Antigravity reads only
-`mcp_config.json`. Keep the URL and `version` the same in every file.
+`mcp_config.json`. Keep both URLs (`habuild`, `habuild-staging`) and `version` the same in every file.
 
 ## Gateway requirements
 

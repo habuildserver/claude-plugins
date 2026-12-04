@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "name": "habuild-mcp",
   "displayName": "Habuild",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "description": "Habuild MCP gateway: every onboarded Habuild service's tools through one endpoint, signed in with your Habuild admin-panel login, plus skills for editing screens and managing proposals.",
   "compat": {
     "source": "native",
@@ -21,6 +21,10 @@
       {
         "id": "my-proposals",
         "path": "skills/my-proposals/SKILL.md"
+      },
+      {
+        "id": "choose-environment",
+        "path": "skills/choose-environment/SKILL.md"
       }
     ],
     "mcpServers": [
@@ -28,6 +32,11 @@
         "id": "habuild",
         "transport": "http",
         "url": "https://mcp-service.habuild.in/mcp/v1"
+      },
+      {
+        "id": "habuild-staging",
+        "transport": "http",
+        "url": "https://mcp-service.hb-stg.in/mcp/v1"
       }
     ]
   }

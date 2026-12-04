@@ -3,6 +3,10 @@
     "habuild": {
       "type": "http",
       "url": "https://mcp-service.habuild.in/mcp/v1"
+    },
+    "habuild-staging": {
+      "type": "http",
+      "url": "https://mcp-service.hb-stg.in/mcp/v1"
     }
   }
 }
