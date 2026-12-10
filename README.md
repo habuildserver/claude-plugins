@@ -1,12 +1,14 @@
 # Habuild plugin for coding agents
 
 **habuild-mcp** connects your coding agent to every onboarded Habuild service through one MCP endpoint
-(`prefix__tool`, e.g. `ux__list_surfaces`), on production and on staging, and adds four skills:
+(`prefix__tool`, e.g. `ux__list_surfaces` for screens, `campaigns__list_templates` for campaigns), on production and on
+staging, and adds five skills:
 
 | Skill | Use it for |
 |---|---|
 | `edit-a-screen` | Change an existing screen: text, add or remove a card or button, reorder blocks, who sees a block |
 | `create-a-screen` | A new screen, or a variation of one for a group of members |
+| `create-a-campaign` | A new WhatsApp or push campaign from a saved template: checked, then sent for approval |
 | `my-proposals` | Status, review outcome, update, roll back or withdraw your own proposals |
 | `choose-environment` | Asks "Production or staging?" before the first Habuild tool call, then keeps to that environment |
 
@@ -24,8 +26,11 @@ browser on the Habuild admin panel's **Connect** page. Sign in with your admin-p
 The agent then acts as you: an `INTERNAL` role or higher is required, and every Habuild service still applies its
 own permissions. Nothing in this repository is a secret; there is no token to paste anywhere.
 
-Claude never changes anything directly. Every change is a **proposal** a reviewer approves or rejects in the admin
-panel, and an approved screen change still becomes a draft published through the normal flow.
+Claude never changes anything directly. Every change is a **proposal** that is approved or rejected in the admin
+panel. An approved screen change still becomes a draft published through the normal flow. The person who raised a
+campaign proposal may approve it themselves. A marketing campaign needs an approver at level 380 or above, who may be
+the person who raised it, and then a Super Admin in Campaign Manager. A normal campaign goes out at its scheduled time
+once approved. Each person can have up to 10 open proposals per service.
 
 Access lasts while you keep using it: an access token for 24 hours and a refresh token for 30 days, renewed on
 each refresh. After 30 days without use, sign in again.
@@ -47,8 +52,9 @@ raised on staging exists only on staging and is reviewed in the staging admin pa
 
 ## Updating
 
-Version 0.4.0 adds the staging connector and the `choose-environment` skill. Installed copies do not update on their
-own: Claude Code leaves auto-update off for third-party marketplaces.
+Version 0.5.0 adds the `create-a-campaign` skill and campaign proposals in `my-proposals` (version 0.4.0 added the
+staging connector and the `choose-environment` skill). Installed copies do not update on their own: Claude Code leaves
+auto-update off for third-party marketplaces.
 
 Claude Code:
 

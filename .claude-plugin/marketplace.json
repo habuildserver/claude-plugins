@@ -9,8 +9,8 @@
   "plugins": [
     {
       "name": "habuild-mcp",
-      "description": "Habuild MCP gateway: every onboarded Habuild service's tools through one endpoint, signed in with your Habuild admin-panel login, plus skills for editing screens and managing proposals.",
-      "version": "0.4.0",
+      "description": "Habuild MCP gateway: every onboarded Habuild service's tools through one endpoint, signed in with your Habuild admin-panel login, plus skills for editing screens, creating campaigns and managing proposals.",
+      "version": "0.5.0",
       "source": "./",
       "category": "productivity",
       "author": {

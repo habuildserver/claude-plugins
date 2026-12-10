@@ -36,7 +36,7 @@ and name the environment in every report. Ids and proposals never carry across e
 | `ux__list_actions`, `ux__get_action`, `ux__get_action_capabilities`, `ux__new_object_ids` | What tapping something does; ids for new actions |
 | `ux__list_tags` | Tags a screen or block can carry |
 | `ux__propose_surface_change` | Send the new screen as a proposal |
-| `ux__list_my_proposals`, `ux__get_proposal`, `ux__update_proposal` | Check or change your open proposal |
+| `ux__list_my_proposals`, `ux__get_proposal`, `ux__update_proposal` | Check or change your open proposals |
 
 ## Steps Claude follows
 
@@ -62,8 +62,10 @@ and name the environment in every report. Ids and proposals never carry across e
 
 - **Never say the screen is live, done or published.** It is a proposal waiting for review. Use the words "waiting for
   review".
-- Only one proposal per service can be open at a time. If the proposal is refused with `open_proposal_exists`, show the
-  user their open proposal (`ux__list_my_proposals`) and ask whether to update it, withdraw it or leave it.
-- If a tool answers `403`, the user's role cannot do this: tell them and do not retry. `429` means a limit was reached:
-  tell them when it resets. `422` names the field to fix.
+- You can have up to 10 open proposals per service. If the request belongs in one you already have open, ask whether to
+  fold it in with `ux__update_proposal` or raise a new one. If the proposal is refused with
+  `429: open proposals limit reached`, show the user their open proposals (`ux__list_my_proposals`) and ask whether to
+  withdraw one, fold this change into one, or wait for a reviewer.
+- If a tool answers `403`, the user's role cannot do this: tell them and do not retry. Other `429`s mean a limit was
+  reached: tell them when it resets. `422` names the field to fix.
 - Never ask for, accept or paste a token. Sign-in is handled by the connector.
