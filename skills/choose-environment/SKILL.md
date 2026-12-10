@@ -1,6 +1,6 @@
 ---
 name: choose-environment
-description: Use before the first call to any Habuild tool in a conversation (any tool whose name contains ux__ or another Habuild service prefix), and whenever the user mentions production, prod, staging or switching environment. Habuild has two connectors, production and staging, with identical tools; Claude asks which one to work on, then uses only that one's tools.
+description: Use before the first call to any Habuild tool in a conversation (any tool whose name contains ux__, campaigns__ or another Habuild service prefix), and whenever the user mentions production, prod, staging or switching environment. Habuild has two connectors, production and staging, with identical tools; Claude asks which one to work on, then uses only that one's tools.
 ---
 
 # Choose the environment
@@ -11,7 +11,7 @@ The Habuild plugin connects to two separate environments with the **same tools**
 
 | Connector | Environment | What it touches |
 |---|---|---|
-| `habuild` | **Production** | Real member data and the production admin panel. Approved changes reach real members once published. |
+| `habuild` | **Production** | Real member data and the production admin panel. Approved changes reach real members: a screen once published, a campaign at its scheduled time (a marketing one after Super Admin approval). |
 | `habuild-staging` | **Staging** | Staging data and the staging admin panel (VPN only). Safe for trying things out. |
 
 Each environment is completely separate: its own sign-in, its own data, its own proposals and its own reviewers.
